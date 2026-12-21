@@ -157,11 +157,88 @@
             <p class="muted">
               Use 1x / 2x density desriptors for small inline images like icons.
             </p>
-            <img 
+            <img
+              class="icon"
+              role="img"
+              aria-label="Example icon"
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%23e6e6e6'/><path d='M20 36c0-6 12-12 24-6' stroke='%238a8a8a' stroke-width='3' fill='none' stroke-linecap='round'/><circle cx='32' cy='24' r='6' fill='%238a8a8a'/></svg>"
+              srcset="data:image/svg+xml;utf8,
+              <svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'>
+                <rect width='64' height='64' rx='8' fill='%23e6e6e6'/><path d='M20 36c0-6 12-12 24-6' stroke='%238a8a8a' stroke-width='3' fill='none' stroke-linecap='round'/><circle cx='32' cy='24' r='6' fill='%238a8a8a'/></svg> 1x, data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 64 64'><rect width='64' height='64' rx='8' fill='%23e6e6e6'/><path d='M20 36c0-6 12-12 24-6' stroke='%238a8a8a' stroke-width='3' fill='none' stroke-linecap='round'/><circle cx='32' cy='24' r='6' fill='%238a8a8a'/></svg> 2x"
+              alt="Example icon"
+              width="64"
+              height="64"
             />
+          </figure>
+
+          <!-- Example D: fallback content & accessibility -->
+          <figure class="card">
+            <h4>Keep content identical & alt on the img</h4>
+            <p class="muted">
+              Provide the same informational content across sources. Put
+              meaningful alt text on the inner &lt;img&gt; — that's what
+              assistive tech uses.
+            </p>
+
+            <picture>
+              <source
+                srcset="
+                  https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&fm=webp 800w
+                "
+                type="image/webp"
+                sizes="100vw"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&fm=jpg"
+                alt="Notebook and pen on desk"
+                loading="lazy"
+                class="demo-img"
+                width="800"
+                height="533"
+              />
+            </picture>
           </figure>
         </div>
       </section>
+
+      <section class="notes panel">
+        <h3>best practices & tips</h3>
+        <ul>
+          <li>
+            Use &lt;picture&gt; when composition/format needs to change per
+            breakpoint; otherwise prefer srcset on &lt;img&gt; for simpler
+            cases.
+          </li>
+          <li>
+            Keep identical visual content and semantics across all
+            &lt;source&gt; candidates. The <code>alt</code> attribute belongs on
+            the inner &lt;img&gt; and applies to all sources.
+          </li>
+          <li>
+            Provide a clear <code>sizes</code> policy when using width
+            descriptors (e.g., <code>400w</code>, <code>800w</code>) so the
+            browser can pick the correct candidate.
+          </li>
+          <li>
+            Include width/height attributes to reserve layout space and reduce
+            CLS. Use object-fit or CSS to control cropping.
+          </li>
+          <li>
+            Use modern formats (AVIF/WebP) where possible, with JPEG/PNG
+            fallback via the last <code>&lt;img&gt;</code>.
+          </li>
+        </ul>
+
+        <div class="controls">
+            <button id="show-sources"
+            class="btn"> Show selected source (debug)</button>
+            <span id="format-support"
+            class="muted"></span>
+
+        </div>
+      </section>
     </main>
+
+    <!-- add scripts when done -->
   </body>
 </html>
