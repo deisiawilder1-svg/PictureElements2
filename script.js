@@ -6,7 +6,7 @@
 (function () {
   const showBtn = document.getElementById("show-sources");
   const formatSupport = document.getElementById("format-support");
-  const heroImg = document.getElementById(".hero-picture img");
+  const heroImg = document.querySelector(".hero-picture img");
 
   // Feature-detect Webp and AVIF support (lightweight tets)
   function testImageForm(type, dataURI) {
@@ -27,8 +27,8 @@
     "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAG1pZjFhdmlmAAAAAA==";
 
   Promise.all([
-    testImageFormat("webp, webpData"),
-    testImageFormat("avif", avifData),
+    testImageForm("webp", webpData),
+    testImageForm("avif", avifData),
   ])
     .then(([webpData, avif]) => {
       formatSupport.textContent = `webp: ${webp ? "supported" : "no"}, avif: ${avif ? "supported" : "no"}`;
@@ -46,4 +46,4 @@
       alert(`Browser selected: ${chosen}`);
     });
   }
-});
+})();
